@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Futur Arcade at Adobe MAX: reel</title>
+<style>
+html,body{margin:0;height:100%;background:#0B1230;overflow:hidden}
+#s{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#0B1230;background-image:linear-gradient(rgba(143,176,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(143,176,255,.12) 1px,transparent 1px);background-size:40px 40px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.shot{position:absolute;inset:0}
+.m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0B1230}
+.v .m{inset:auto;right:110px;top:50px;width:348px;height:620px;border:4px solid #010302;box-shadow:14px 14px 0 #FF4F1F}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,48,.88) 0%,rgba(11,18,48,.35) 55%,rgba(11,18,48,0) 80%)}
+.v .shade{display:none}
+.cap{position:absolute;left:72px;bottom:96px;max-width:640px}
+.eb{margin:0 0 16px;font:700 16px/1.2 ui-monospace,"Geist Mono",Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#FFC46B}
+.h{position:relative;z-index:0;margin:0;font-weight:800;font-size:62px;line-height:1.05;letter-spacing:-.02em;color:#fff}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.w>span{display:inline-block}
+.mark{position:relative;display:inline-block}
+.hl{position:absolute;left:-6px;right:-6px;bottom:.08em;height:.36em;background:#FF4F1F;z-index:-1;transform-origin:left;transform:scaleX(0)}
+.prog{position:absolute;left:72px;right:72px;top:28px;display:flex;gap:8px;z-index:5}
+.prog i{flex:1;height:5px;background:rgba(214,226,255,.25);overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:#FFC46B}
+.bars{position:absolute;inset:0;pointer-events:none;z-index:4}
+.bar{position:absolute;top:-20%;bottom:-20%;left:-30%;width:160%;transform:translateX(-150%) skewX(-16deg)}
+.pp{position:absolute;right:24px;bottom:24px;z-index:6;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 14px ui-monospace,"Geist Mono",Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#E8ECF7;background:#0B1230;border:3px solid #E8ECF7;cursor:pointer}
+.pp:focus-visible{outline:3px solid #FF4F1F;outline-offset:3px}
+.pp svg{width:12px;height:12px;fill:currentColor}
+</style>
+</head>
+<body>
+<div id="s" role="region" aria-label="Photos and clips from the Futur Arcade at Adobe MAX Miami">
+  <div class="prog" aria-hidden="true"></div>
+  <div id="stage"></div>
+  <div class="bars" aria-hidden="true"></div>
+  <button class="pp" type="button"></button>
+</div>
+<script>
+(function(){
+var SHOTS=[
+ {src:'reel/clip-2-pan-past-futur-arcade.mp4',v:1,eb:'Adobe MAX Miami · Nov 10 to 12',h:'The Futur [Arcade] at Adobe MAX'},
+ {img:'reel/kev-plays-futur-arcade.webp',eb:'Three games · one TV',h:'Players pulled up a [chair]'},
+ {src:'reel/clip-8.mp4',eb:'Rapid Trivia',h:'Every run ends on the [leaderboard]'},
+ {src:'reel/clip-4-white-board-crowd.mp4',eb:'Day 2 · whiteboard session',h:'Then the crowd [gathered]'},
+ {src:'reel/clip-1-chris-do-drawing.mp4',v:1,eb:'Live at the booth',h:'Chris took the [whiteboard]'},
+ {src:'reel/clip-5-chris-coaching-pink-pony.mp4',v:1,eb:'Coaching on the floor',h:'Real questions, answered [live]',d:5600},
+ {src:'reel/clip-6-chris-coaching-pink-pony-2.mp4',v:1,eb:'Coaching on the floor',h:'With the Pink Pony [crew]'},
+ {img:'reel/white-board-close-up.webp',eb:'From the whiteboard',h:'NO means Next [Opportunity]'}
+];
+var D=4200,BARS=['#FF4F1F','#FFC46B','#8FB0FF','#0B1230'];
+var root=document.getElementById('s'),stage=document.getElementById('stage'),prog=root.querySelector('.prog'),barsBox=root.querySelector('.bars'),pp=root.querySelector('.pp');
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.top!==window.self)root.classList.add('embedded');
+function fit(){root.style.transform='scale('+Math.min(innerWidth/1280,innerHeight/720)+')';root.style.left=((innerWidth-1280*Math.min(innerWidth/1280,innerHeight/720))/2)+'px'}
+fit();addEventListener('resize',fit);
+SHOTS.forEach(function(){var i=document.createElement('i');i.appendChild(document.createElement('b'));prog.appendChild(i)});
+var bars=BARS.map(function(c){var b=document.createElement('div');b.className='bar';b.style.background=c;barsBox.appendChild(b);return b});
+function head(t){return t.split(' ').map(function(w){var m=/^\[(.*)\]$/.exec(w);var inner=m?'<span class="mark"><span class="hl"></span>'+m[1]+'</span>':w;return '<span class="w"><span>'+inner+'</span></span>'}).join(' ')}
+function build(s){var el=document.createElement('div');el.className='shot'+(s.v?' v':'');var m;
+ if(s.src){m=document.createElement('video');m.muted=true;m.playsInline=true;m.loop=true;m.preload='auto';m.setAttribute('muted','');m.setAttribute('playsinline','');m.poster=s.src.replace('.mp4','-poster.jpg');m.src=s.src}
+ else{m=document.createElement('img');m.src=s.img;m.alt=''}
+ m.className='m';el.appendChild(m);var sh=document.createElement('div');sh.className='shade';el.appendChild(sh);
+ var c=document.createElement('div');c.className='cap';c.innerHTML='<p class="eb"></p><p class="h"></p>';c.querySelector('.eb').textContent=s.eb;c.querySelector('.h').innerHTML=head(s.h);el.appendChild(c);return el}
+var idx=-1,el=null,t=0,last=0,paused=false,busy=false,anims=[];
+function track(a){anims.push(a);a.finished.then(function(){anims.splice(anims.indexOf(a),1)},function(){});return a}
+function enter(n){
+ if(el)el.remove();idx=n;var s=SHOTS[n];el=build(s);stage.appendChild(el);t=0;
+ [].forEach.call(prog.children,function(p,k){p.firstChild.style.width=k<n?'100%':'0'});
+ var m=el.querySelector('.m');if(m.tagName==='VIDEO'){var pr=m.play();if(pr&&pr.catch)pr.catch(function(){})}
+ if(still)return;
+ track(m.animate([{transform:'scale(1.0)'},{transform:'scale(1.07)'}],{duration:(s.d||D)+900,easing:'linear',fill:'forwards'}));
+ track(el.querySelector('.eb').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}));
+ [].forEach.call(el.querySelectorAll('.w>span'),function(w,k){track(w.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:620,delay:380+k*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}))});
+ var hl=el.querySelector('.hl');if(hl)track(hl.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:520,delay:1000,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'}));
+}
+function next(){var n=(idx+1)%SHOTS.length;
+ if(still){enter(n);return}
+ busy=true;var dur=900;
+ bars.forEach(function(b,k){track(b.animate([{transform:'translateX(-150%) skewX(-16deg)'},{transform:'translateX(0) skewX(-16deg)',offset:.46},{transform:'translateX(0) skewX(-16deg)',offset:.54},{transform:'translateX(150%) skewX(-16deg)'}],{duration:dur,delay:k*70,easing:'cubic-bezier(.7,0,.3,1)'}))});
+ var gate=track(barsBox.animate([{opacity:1},{opacity:1}],{duration:3*70+dur*.5}));
+ gate.finished.then(function(){enter(n);busy=false});
+}
+function tick(now){var dt=last?now-last:0;last=now;
+ if(!paused&&!busy&&el){t+=dt;var s=SHOTS[idx],dd=s.d||D;prog.children[idx].firstChild.style.width=Math.min(100,t/dd*100)+'%';if(t>=dd)next()}
+ requestAnimationFrame(tick)}
+var PAUSE='<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="4" height="10"/><rect x="7" y="1" width="4" height="10"/></svg>Pause',PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10"/><rect x="5" y="3" width="3" height="6"/><rect x="8" y="5" width="2" height="2"/></svg>Play';
+function setPaused(v){paused=v;pp.innerHTML=v?PLAY:PAUSE;pp.setAttribute('aria-label',v?'Play the reel':'Pause the reel');anims.forEach(function(a){v?a.pause():a.play()});var m=el&&el.querySelector('video');if(m){if(v)m.pause();else{var pr=m.play();if(pr&&pr.catch)pr.catch(function(){})}}}
+pp.onclick=function(){setPaused(!paused)};
+addEventListener('message',function(e){if(e.data==='pv-pause')setPaused(true);else if(e.data==='pv-play')setPaused(false)});
+setPaused(false);enter(0);requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
