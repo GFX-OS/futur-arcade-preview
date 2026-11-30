@@ -105,7 +105,7 @@ var PAUSE='<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="
 function setPaused(v){paused=v;pp.innerHTML=v?PLAY:PAUSE;pp.setAttribute('aria-label',v?'Play the reel':'Pause the reel');anims.forEach(function(a){v?a.pause():a.play()});var m=el&&el.querySelector('video');if(m){if(v)m.pause();else{var pr=m.play();if(pr&&pr.catch)pr.catch(function(){})}}}
 pp.onclick=function(){setPaused(!paused)};
 if(window.top!==window.self)addEventListener('wheel',function(e){e.preventDefault();parent.postMessage({pvScroll:e.deltaY,m:e.deltaMode},'*')},{passive:false});
-addEventListener('message',function(e){if(e.data==='pv-pause')setPaused(true);else if(e.data==='pv-play')setPaused(false)});
+addEventListener('message',function(e){if(e.data==='pv-pause')setPaused(true);else if(e.data==='pv-play')setPaused(false);else if(e.data&&typeof e.data.pvGo==='number')go(e.data.pvGo)});
 setPaused(false);enter(0);requestAnimationFrame(tick);
 })();
 </script>
