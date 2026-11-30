@@ -47,7 +47,7 @@ html,body{margin:0;height:100%;background:#0B1230;overflow:hidden}
 var SHOTS=[
  {src:'reel/clip-2-pan-past-futur-arcade.mp4',v:1,eb:'Adobe MAX Miami · Nov 10 to 12',h:'The Futur [Arcade] at Adobe MAX'},
  {img:'reel/kev-plays-futur-arcade.webp',eb:'Three games · one TV',h:'Players pulled up a [chair]'},
- {src:'reel/clip-8.mp4',eb:'Rapid Trivia',h:'Every run ends on the [leaderboard]'},
+ {src:'reel/clip-8.mp4',eb:'Rapid Trivia · your choice',h:'Players could post their [score]'},
  {src:'reel/clip-4-white-board-crowd.mp4',eb:'Day 2 · whiteboard session',h:'Then the crowd [gathered]'},
  {src:'reel/clip-1-chris-do-drawing.mp4',v:1,eb:'Live at the booth',h:'Chris took the [whiteboard]'},
  {src:'reel/clip-5-chris-coaching-pink-pony.mp4',v:1,eb:'Coaching on the floor',h:'Real questions, answered [live]',d:5600},
@@ -87,7 +87,7 @@ var KINDS={
  sweep:function(swap){return bandSweep('translateX(-150%) skewX(-16deg)','translateX(150%) skewX(-16deg)','translateX(0) skewX(-16deg)',swap)},
  back:function(swap){return bandSweep('translateX(150%) skewX(16deg)','translateX(-150%) skewX(16deg)','translateX(0) skewX(16deg)',swap)},
  rise:function(swap){return bandSweep('translateY(130%) skewY(-8deg)','translateY(-130%) skewY(-8deg)','translateY(0) skewY(-8deg)',swap)},
- pixel:function(swap){cells.forEach(function(c){var r=Math.random();c.style.background=r<.62?'#0B1230':PAL[Math.floor(Math.random()*3)];track(c.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{duration:140,delay:Math.random()*320,fill:'forwards'}))});
+ pixel:function(swap){cells.forEach(function(c){var r=Math.random();c.style.background=r<.55?'#0C1712':['#2F7A57','#E9C76B','#F07A42','#15281F'][Math.floor(Math.random()*4)];track(c.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{duration:140,delay:Math.random()*320,fill:'forwards'}))});
   return wait(520).then(function(){swap();cells.forEach(function(c){track(c.animate([{opacity:1},{opacity:0}],{duration:140,delay:Math.random()*320,fill:'forwards'}))})})},
  iris:function(swap){var open=[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(80% at 50% 50%)'}];track(irisA.animate(open,{duration:420,easing:EASE,fill:'forwards'}));track(irisB.animate(open,{duration:420,delay:120,easing:EASE,fill:'forwards'}));
   return wait(560).then(function(){swap();var shut=[{clipPath:'circle(80% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)'}];track(irisB.animate(shut,{duration:420,easing:EASE,fill:'forwards'}));track(irisA.animate(shut,{duration:420,delay:100,easing:EASE,fill:'forwards'}))})}
