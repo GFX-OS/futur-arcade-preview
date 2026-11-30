@@ -54,7 +54,7 @@ var SHOTS=[
  {src:'reel/clip-6-chris-coaching-pink-pony-2.mp4',v:1,eb:'Coaching on the floor',h:'With the Pink Pony [crew]'},
  {img:'reel/white-board-close-up.webp',eb:'From the whiteboard',h:'NO means Next [Opportunity]'}
 ];
-var D=4200,PAL=['#FF4F1F','#FFC46B','#8FB0FF','#0B1230'],EASE='cubic-bezier(.7,0,.3,1)';
+var D=4200,PAL=['#F07A42','#E9C76B','#2F7A57','#0C1712'],EASE='cubic-bezier(.7,0,.3,1)';
 var root=document.getElementById('s'),stage=document.getElementById('stage'),prog=root.querySelector('.prog'),fx=root.querySelector('.fx'),pp=root.querySelector('.pp');
 var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);root.style.transform='scale('+k+')';root.style.left=((innerWidth-1280*k)/2)+'px'}
@@ -62,7 +62,7 @@ fit();addEventListener('resize',fit);
 var fills=SHOTS.map(function(s,k){var b=document.createElement('button');b.type='button';var label=s.h.replace(/[\[\]]/g,'');b.setAttribute('aria-label','Shot '+(k+1)+' of '+SHOTS.length+': '+label);b.innerHTML='<span><b></b></span>';b.onclick=function(){go(k)};prog.appendChild(b);return b.querySelector('b')});
 var bars=PAL.map(function(c){var b=document.createElement('div');b.className='bar';b.style.background=c;fx.appendChild(b);return b});
 var px=document.createElement('div');px.className='px';for(var i=0;i<144;i++)px.appendChild(document.createElement('i'));fx.appendChild(px);var cells=[].slice.call(px.children);
-var irisA=document.createElement('div');irisA.className='iris';irisA.style.background='#FF4F1F';var irisB=document.createElement('div');irisB.className='iris';irisB.style.background='#0B1230';fx.appendChild(irisA);fx.appendChild(irisB);
+var irisA=document.createElement('div');irisA.className='iris';irisA.style.background='#F07A42';var irisB=document.createElement('div');irisB.className='iris';irisB.style.background='#0C1712';fx.appendChild(irisA);fx.appendChild(irisB);
 function head(t){return t.split(' ').map(function(w){var m=/^\[(.*)\]$/.exec(w);var inner=m?'<span class="mark"><span class="hl"></span>'+m[1]+'</span>':w;return '<span class="w"><span>'+inner+'</span></span>'}).join(' ')}
 function build(s){var el=document.createElement('div');el.className='shot'+(s.v?' v':'');var m;
  if(s.src){m=document.createElement('video');m.muted=true;m.playsInline=true;m.loop=true;m.preload='auto';m.setAttribute('muted','');m.setAttribute('playsinline','');m.poster=s.src.replace('.mp4','-poster.jpg');m.src=s.src}
