@@ -7,6 +7,7 @@ It's empty for now. Claude fills it when we build the previews.
 ## What will go in
 - The preview pages: the three cabinet replays, pixel Chris and his emotions, the before and after palette, the Day 2 idle screens, the Day 3 whiteboard flip charts and goodbye mode
 - The art, sounds and fonts those pages use
+- The montage folder: the horizontal montage for the web (silent), its poster, the booth TV photo and the first test photo
 - This README
 
 ## What never goes in
